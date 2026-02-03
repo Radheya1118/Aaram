@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 25.8.4.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { font-size: 10pt; font-family: "Liberation Mono", monospace; background: transparent }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;AARAM LOVE BOT&lt;/title&gt;
+
+&lt;style&gt;
+body{
+  background:#020617;
+  color:#e5e7eb;
+  font-family: Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+#app{
+  width:440px;
+  border:1px solid #334155;
+  border-radius:12px;
+  padding:10px;
+}
+h2{text-align:center;color:#22c55e;}
+#chat{
+  height:460px;
+  overflow-y:auto;
+  background:#020617;
+  border:1px solid #334155;
+  padding:8px;
+}
+.msg{margin:6px 0;white-space:pre-line;}
+.user{color:#38bdf8;}
+.bot{color:#22c55e;}
+.premium{color:gold;}
+input,button{
+  padding:10px;
+  border-radius:6px;
+  border:none;
+}
+input{
+  width:75%;
+  background:#020617;
+  color:white;
+  border:1px solid #334155;
+}
+button{
+  width:22%;
+  background:#22c55e;
+  cursor:pointer;
+}
+.full{width:100%;margin-top:6px;}
+.small{
+  font-size:12px;
+  color:#94a3b8;
+  text-align:center;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;div id=&quot;app&quot;&gt;
+
+&lt;h2&gt;❤️ AARAM LOVE ❤️&lt;/h2&gt;
+
+&lt;div id=&quot;chat&quot;&gt;&lt;/div&gt;
+
+&lt;input id=&quot;cmd&quot; placeholder=&quot;Type /help&quot; /&gt;
+&lt;button onclick=&quot;send()&quot;&gt;Send&lt;/button&gt;
+
+&lt;button class=&quot;full&quot; onclick=&quot;buyPremium()&quot; style=&quot;background:gold;color:black&quot;&gt;
+💎 Buy Premium ₹39
+&lt;/button&gt;
+
+&lt;p class=&quot;small&quot;&gt;UPI: 9174688278-3@ybl&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+/* =======================
+   BOT CORE DATA
+======================= */
+let premium=false;
+let xp=0;
+let warnings=0;
+
+const shayari=[
+&quot;💖 Tum muskura do to baat ban jaye&quot;,
+&quot;😢 Kuch dard lafzon me nahi aate&quot;,
+&quot;🔥 Attitude wahi jo waqt pe kaam aaye&quot;,
+&quot;✨ Zindagi ek kahani hai&quot;,
+&quot;🌙 Chand bhi sharma jaye&quot;
+];
+
+const quotes=[
+&quot;Believe in yourself&quot;,
+&quot;Hard work never fails&quot;,
+&quot;Stay positive&quot;,
+&quot;Dream big&quot;,
+&quot;Success is a journey&quot;
+];
+
+function add(text,cls=&quot;bot&quot;){
+  chat.innerHTML+=`&lt;div class=&quot;msg ${cls}&quot;&gt;${text}&lt;/div&gt;`;
+  chat.scrollTop=chat.scrollHeight;
+}
+
+/* =======================
+   START MESSAGE
+======================= */
+add(`🤖 Welcome to AARAM LOVE
+
+Type /help to see all commands
+Premium unlocks 100+ features 💎`);
+
+/* =======================
+   COMMAND HANDLER
+======================= */
+function send(){
+  let c=cmd.value.trim();
+  if(!c)return;
+  cmd.value=&quot;&quot;;
+  add(&quot;You: &quot;+c,&quot;user&quot;);
+  xp++;
+
+  /* BASIC */
+  if(c==&quot;/start&quot;){
+    add(&quot;❤️ AARAM LOVE Activated ❤️&quot;);
+  }
+
+  /* SHAYARI */
+  else if(c==&quot;/shayari&quot;){
+    add(shayari[Math.floor(Math.random()*shayari.length)]);
+  }
+
+  /* QUOTES */
+  else if(c==&quot;/quote&quot;){
+    add(quotes[Math.floor(Math.random()*quotes.length)]);
+  }
+
+  /* GAMES */
+  else if(c==&quot;/dice&quot;){
+    add(&quot;🎲 Dice rolled: &quot;+(Math.floor(Math.random()*6)+1));
+  }
+  else if(c==&quot;/coin&quot;){
+    add(&quot;🪙 &quot;+(Math.random()&gt;0.5?&quot;Heads&quot;:&quot;Tails&quot;));
+  }
+  else if(c==&quot;/guess&quot;){
+    add(&quot;🤔 Guess a number between 1–5 (demo)&quot;);
+  }
+
+  /* MUSIC */
+  else if(c==&quot;/music&quot;){
+    add(&quot;🎵 Suggested:\nLoFi Beats\nArijit Singh\nBollywood Chill&quot;);
+  }
+
+  /* TOOLS */
+  else if(c==&quot;/time&quot;){
+    add(&quot;⏰ Time: &quot;+new Date().toLocaleTimeString());
+  }
+  else if(c==&quot;/date&quot;){
+    add(&quot;📅 Date: &quot;+new Date().toDateString());
+  }
+  else if(c==&quot;/calculator&quot;){
+    add(&quot;🧮 Calculator available (demo)&quot;);
+  }
+
+  /* GROUP SAFETY */
+  else if(c==&quot;/warn&quot;){
+    warnings++;
+    add(&quot;⚠ Warning issued. Total: &quot;+warnings);
+  }
+  else if(c==&quot;/mute&quot;){
+    premium
+    ? add(&quot;🔇 User muted (Premium)&quot;,&quot;premium&quot;)
+    : add(&quot;🔒 Premium required&quot;);
+  }
+
+  /* RANK */
+  else if(c==&quot;/rank&quot;){
+    premium
+    ? add(`🏆 Rank: Elite
+XP: ${xp}
+Warnings: ${warnings}`,&quot;premium&quot;)
+    : add(&quot;🔒 Rank is Premium feature&quot;);
+  }
+
+  /* PREMIUM */
+  else if(c==&quot;/premium&quot;){
+    add(`💎 AARAM LOVE PREMIUM – ₹39
+
+✔ 100+ Features
+✔ Group Protection
+✔ Unlimited Games
+✔ Advanced Tools
+✔ VIP Badge
+✔ No Limits`);
+  }
+
+  /* HELP */
+  else if(c==&quot;/help&quot;){
+    add(`
+📖 AARAM LOVE HELP
+
+/start – Start bot
+/shayari – Random shayari
+/quote – Motivational quote
+/dice – Dice game
+/coin – Coin toss
+/guess – Guess game
+/music – Music suggestion
+/time – Current time
+/date – Current date
+/calculator – Calculator
+/warn – Warning system
+/mute – Mute user (Premium)
+/rank – User rank (Premium)
+/premium – Buy premium
+/help – This help menu
+
+💎 Premium ₹39 unlocks 100+ features
+`);
+  }
+
+  else{
+    add(&quot;❌ Unknown command\nType /help&quot;);
+  }
+}
+
+/* =======================
+   PAYMENT SYSTEM
+======================= */
+function buyPremium(){
+  premium=true;
+  add(&quot;✅ Premium Activated (Demo Mode)&quot;,&quot;premium&quot;);
+
+  // REAL UPI INTENT
+  window.location.href=
+  &quot;upi://pay?pa=9174688278-3@ybl&amp;pn=AARAM%20LOVE&amp;am=39&amp;cu=INR&amp;tn=AARAM%20LOVE%20Premium&quot;;
+}
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
